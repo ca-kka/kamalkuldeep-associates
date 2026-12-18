@@ -1,6 +1,11 @@
 {
-  "generatedAt": "2026-12-16T17:06:28.593437+00:00",
+  "generatedAt": "2026-12-18T12:34:36.438655+00:00",
   "items": [
+    {
+      "title": "Common Advertisement Code for Specified SEBI Regulated Entities",
+      "url": "https://www.sebi.gov.in/legal/circulars/dec-2026/common-advertisement-code-for-specified-sebi-regulated-entities_106360.html",
+      "source": "SEBI"
+    },
     {
       "title": "Framework for Electronic Gold Receipts and Standard Operating Procedures for providing Vaulting Services for bullion underlying the bullion related instruments",
       "url": "https://www.sebi.gov.in/legal/circulars/dec-2026/framework-for-electronic-gold-receipts-and-standard-operating-procedures-for-providing-vaulting-services-for-bullion-underlying-the-bullion-related-instruments_106309.html",
@@ -54,11 +59,6 @@
     {
       "title": "Simplification of client on-boarding and rationalisation of risk management framework at KYC Registration Agencies",
       "url": "https://www.sebi.gov.in/legal/circulars/nov-2026/simplification-of-client-on-boarding-and-rationalisation-of-risk-management-framework-at-kyc-registration-agencies_105839.html",
-      "source": "SEBI"
-    },
-    {
-      "title": "Review of Margin Framework for Commodity Derivatives Segment",
-      "url": "https://www.sebi.gov.in/legal/circulars/nov-2026/review-of-margin-framework-for-commodity-derivatives-segment_105799.html",
       "source": "SEBI"
     }
   ]
