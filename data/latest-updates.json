@@ -1,6 +1,11 @@
 {
-  "generatedAt": "2026-12-18T12:34:36.438655+00:00",
+  "generatedAt": "2026-12-21T15:00:08.909120+00:00",
   "items": [
+    {
+      "title": "Schedule of Examinations, May 2027 -",
+      "url": "https://resource.cdn.icai.org/95537exam-may27announ.pdf",
+      "source": "ICAI"
+    },
     {
       "title": "Common Advertisement Code for Specified SEBI Regulated Entities",
       "url": "https://www.sebi.gov.in/legal/circulars/dec-2026/common-advertisement-code-for-specified-sebi-regulated-entities_106360.html",
@@ -54,11 +59,6 @@
     {
       "title": "Half-yearly review of -Significant Indices- under SEBI (Index Providers) Regulations, 2024",
       "url": "https://www.sebi.gov.in/legal/circulars/nov-2026/half-yearly-review-of-significant-indices-under-sebi-index-providers-regulations-2024_105853.html",
-      "source": "SEBI"
-    },
-    {
-      "title": "Simplification of client on-boarding and rationalisation of risk management framework at KYC Registration Agencies",
-      "url": "https://www.sebi.gov.in/legal/circulars/nov-2026/simplification-of-client-on-boarding-and-rationalisation-of-risk-management-framework-at-kyc-registration-agencies_105839.html",
       "source": "SEBI"
     }
   ]
