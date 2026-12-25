@@ -53,7 +53,7 @@ async function getProfile(id) {
   for (let i = 0; i < 3; i += 1) {
     const { data, error } = await supabase
       .from("profiles")
-      .select("role,active")
+      .select("role,active,full_name")
       .eq("id", id)
       .maybeSingle();
     if (!error && data) return data;
@@ -111,6 +111,8 @@ async function boot() {
 
     if (!hasLoginTabMarker() && !hasActivePortalTab("admin")) return rejectUnownedSession();
     registerPortalTab("admin", { updateMarker: !hasLoginTabMarker() });
+    // Share the already-validated identity with admin modules to avoid duplicate auth/profile reads.
+    window.KKAAdminBootstrap = { user: session.user, profile };
 
     // Keep security and shared UI foundations ordered; independent feature modules
     // can then be fetched concurrently instead of serially blocking startup.
