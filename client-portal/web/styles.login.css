@@ -3,3 +3,182 @@
 .access-request-shell{width:100%;min-height:100vh;display:grid;grid-template-columns:minmax(460px,.9fr) minmax(0,1.1fr);align-items:stretch;background:var(--paper);overflow:hidden}.access-request-card{width:auto;max-width:560px;box-sizing:border-box;margin:32px auto;padding:36px;align-self:start}.access-request-visual{min-width:0;min-height:100vh;overflow:hidden;background:#f7f5ef;display:flex;align-items:center;justify-content:center}.access-request-visual img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center}.access-request-visual.image-load-error{display:grid;place-items:center;padding:40px;box-sizing:border-box;background:var(--soft)}.access-request-visual.image-load-error::before{content:'KKA Client Portal';color:var(--muted);font-weight:700}.access-request-visual.image-load-error img{display:none}.access-request-card h1{margin-top:0}.access-request-card form{display:grid;gap:0}.access-request-card textarea{display:block;width:100%;box-sizing:border-box;padding:11px;margin-top:7px;border:1px solid var(--line);border-radius:7px;font:inherit;resize:vertical;min-height:86px;background:var(--input-bg,var(--white));color:var(--text,var(--ink))}.access-request-card textarea:focus{outline:2px solid var(--focus);border-color:var(--accent)}.access-request-card .secondary{width:100%;margin-top:12px}.access-request-card .primary{margin-top:24px}@media(max-width:900px){.access-request-shell{grid-template-columns:1fr;overflow:visible}.access-request-visual{display:none}.access-request-card{width:min(560px,calc(100% - 28px));margin:20px auto;padding:28px}.access-request-card .login-brand{padding-bottom:22px}}
 
 .kka-login-processing{position:fixed;top:18px;right:18px;z-index:10000;display:block;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .14s ease,transform .14s ease}.kka-login-processing.is-active{opacity:1;transform:translateY(0)}.kka-login-processing-card{display:flex;align-items:center;gap:10px;min-width:245px;max-width:min(360px,calc(100vw - 36px));box-sizing:border-box;padding:10px 13px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(20,34,29,.13);color:var(--forest)}.kka-login-processing-copy{display:flex;align-items:baseline;gap:8px;min-width:0}.kka-login-processing-card strong{font-size:12px;white-space:nowrap}.kka-login-processing-text{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kka-login-spinner{width:14px;height:14px;flex:0 0 14px;border:2px solid #d6e1da;border-top-color:var(--forest);border-radius:50%;animation:kka-login-spin .6s linear infinite}@keyframes kka-login-spin{to{transform:rotate(360deg)}}@media(max-width:560px){.kka-login-processing{top:12px;right:12px;left:12px}.kka-login-processing-card{min-width:0;width:100%}}
+
+
+/* KKA sign-in: compact, composed and consistent with the professional portal. */
+.login-shell{
+  box-sizing:border-box;
+  min-height:100vh;
+  min-height:100svh;
+  padding:28px 18px;
+  display:grid;
+  place-items:center;
+  background:
+    radial-gradient(ellipse at 50% 8%,rgba(217,232,221,.56),transparent 43%),
+    linear-gradient(180deg,#f7f9f6 0%,#f1f5f1 100%);
+}
+.login-card{
+  box-sizing:border-box;
+  width:min(390px,100%);
+  padding:32px 34px 26px;
+  border:1px solid rgba(35,76,58,.12);
+  border-radius:17px;
+  background:rgba(255,255,255,.98);
+  box-shadow:0 16px 46px rgba(26,54,39,.085),0 2px 8px rgba(26,54,39,.035);
+}
+.login-brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:0 0 22px;
+  margin:0 0 22px;
+  border-bottom:1px solid rgba(35,76,58,.10);
+}
+.login-brand>span{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  flex:0 0 42px;
+  border-radius:11px;
+  background:linear-gradient(145deg,#285b49,#173e32);
+  color:#fff;
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:.055em;
+  box-shadow:0 4px 12px rgba(30,73,61,.16);
+}
+.login-brand small{
+  color:#536c5e;
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.16em;
+}
+.login-card .eyebrow{
+  margin:0 0 9px;
+  color:#718278;
+  font-size:9px;
+  font-weight:750;
+  letter-spacing:.15em;
+}
+.login-card h1{
+  margin:0;
+  color:#182a21;
+  font-size:28px;
+  line-height:1.18;
+  letter-spacing:-.04em;
+  font-weight:700;
+}
+.login-card>p.muted:not(.small){
+  margin:9px 0 20px;
+  color:#6c7a71;
+  font-size:13px;
+  line-height:1.55;
+}
+.login-card form{display:grid;gap:14px}
+.login-card form label{
+  margin:0;
+  color:#34483c;
+  font-size:12px;
+  font-weight:700;
+}
+.login-card form input{
+  box-sizing:border-box;
+  min-height:45px;
+  margin-top:7px;
+  padding:10px 12px;
+  border:1px solid #dce5de;
+  border-radius:8px;
+  background:#fbfcfb;
+  color:#1d2c23;
+  font-size:14px;
+  transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;
+}
+.login-card form input:focus{
+  outline:none;
+  border-color:#527d65;
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(66,112,82,.12);
+}
+.login-card .password-field input{padding-right:48px}
+.login-card .password-toggle{right:6px}
+.login-card .primary{
+  min-height:46px;
+  margin-top:5px;
+  border-radius:8px;
+  background:linear-gradient(105deg,#214d3c,#285b49);
+  box-shadow:0 5px 13px rgba(30,73,61,.13);
+  font-size:13px;
+  letter-spacing:.01em;
+  transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;
+}
+.login-card .primary:hover{
+  filter:brightness(1.04);
+  box-shadow:0 7px 17px rgba(30,73,61,.18);
+  transform:translateY(-1px);
+}
+.login-card .primary:active{transform:translateY(0)}
+.login-card :is(button,a):focus-visible{
+  outline:3px solid rgba(56,112,86,.30);
+  outline-offset:3px;
+}
+.login-card #auth-message{min-height:0;margin:0;font-size:12px;line-height:1.45}
+.login-card #auth-message:empty{display:none}
+.login-card #forgot-password-link{
+  display:block;
+  margin:12px auto 0;
+  padding:5px 8px;
+  color:#315d46;
+  font-size:12px;
+  font-weight:650;
+}
+.login-card #request-access-button{
+  width:100%;
+  min-height:42px;
+  margin-top:8px;
+  border:1px solid #dce5de;
+  border-radius:8px;
+  background:#fff;
+  color:#345744;
+  font-size:12px;
+  font-weight:650;
+}
+.login-card #request-access-button:hover{background:#f5f8f5;border-color:#c8d8cc}
+.login-card .small{
+  margin:13px 0 0;
+  color:#7a877f;
+  font-size:10.5px;
+  line-height:1.5;
+  text-align:center;
+}
+.login-card .legal-footer{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:7px 17px;
+  margin-top:19px;
+  padding-top:15px;
+  border-top:1px solid #edf1ed;
+}
+.login-card .legal-footer a{
+  color:#7a877f;
+  font-size:10px;
+  font-weight:600;
+  text-decoration:none;
+}
+.login-card .legal-footer a:hover{color:#315d46;text-decoration:underline}
+@media(max-width:520px){
+  .login-shell{padding:18px 14px;align-items:center}
+  .login-card{width:min(390px,100%);padding:27px 23px 22px;border-radius:15px}
+  .login-brand{padding-bottom:18px;margin-bottom:19px}
+  .login-card h1{font-size:26px}
+}
+@media(max-height:680px){
+  .login-shell{align-items:start;padding-top:16px;padding-bottom:16px}
+  .login-card{padding-top:22px;padding-bottom:18px}
+  .login-brand{padding-bottom:14px;margin-bottom:15px}
+  .login-card>p.muted:not(.small){margin-bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .login-card *, .login-card *::before,.login-card *::after{transition:none!important;animation:none!important}
+}
