@@ -21,3 +21,21 @@ html[data-theme="dark"] .client-document-actions .secondary:hover{background:#29
 html[data-theme="dark"] .client-empty-folders{background:#17221e;border-color:#3c5148;color:#a9b8b0}
 html[data-theme="dark"] .client-empty-folders strong{color:#edf4ef}
 html[data-theme="dark"] .client-empty-folders span{color:#a9b8b0}
+
+
+/* Client upload dark-mode treatment */
+html[data-theme="dark"] .client-upload-shell{color:#edf4ef}
+html[data-theme="dark"] .client-upload-shell h1,html[data-theme="dark"] .client-upload-shell h2{color:#edf4ef}
+html[data-theme="dark"] .client-upload-shell .muted{color:#a9b8b0}
+html[data-theme="dark"] .client-upload-panel{background:#151e1a;border-color:#33463e;box-shadow:0 14px 36px rgba(0,0,0,.25)}
+html[data-theme="dark"] .client-upload-drop{background:linear-gradient(180deg,#192720,#151e1a);border-color:#526d60;color:#edf4ef}
+html[data-theme="dark"] .client-upload-drop:hover,html[data-theme="dark"] .client-upload-drop.is-dragging{background:#20342c;border-color:#91b5a3}
+html[data-theme="dark"] .client-upload-drop-icon,html[data-theme="dark"] .client-upload-file{background:#192620;border-color:#3b4d45;color:#edf4ef}
+html[data-theme="dark"] .client-file-icon{background:#111915;border-color:#3b4d45;color:#b9d8cb}
+html[data-theme="dark"] .client-upload-profile,html[data-theme="dark"] .client-upload-info div{background:#17251f;border-color:#33463e;color:#edf4ef}
+html[data-theme="dark"] .client-upload-info span,html[data-theme="dark"] .client-file-main span,html[data-theme="dark"] .client-file-status{color:#a9b8b0}
+html[data-theme="dark"] .client-empty-files{background:#17221e;border-color:#3c5148;color:#a9b8b0}
+html[data-theme="dark"] .client-empty-files strong{color:#edf4ef}
+html[data-theme="dark"] .client-file-remove{color:#a9b8b0}
+html[data-theme="dark"] .client-upload-message.success{color:#8fd0a9}
+html[data-theme="dark"] .client-upload-message.error{color:#ffaaa0}
