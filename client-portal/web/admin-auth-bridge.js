@@ -13,7 +13,7 @@ const coreModules = [
   "./session-route-transition.js?v=20261004-issues29b",
   "./session-security.js?v=20261009-multitab1",
   "./session-settings.js?v=20261004-issues29b",
-  "./dashboard-live.js?v=20261225-premium1"
+  "./dashboard-live.js?v=20261225-admin-ux2"
 ];
 
 const featureModules = [
@@ -38,7 +38,7 @@ const featureModules = [
   "./admin/client-creation.js?v=20261011-create-progress2"
 ];
 
-const appModule = "./app.js?v=20261008-live-directory1";
+const appModule = "./app.js?v=20261225-admin-ux2";
 
 async function stableSession() {
   for (let i = 0; i < 4; i += 1) {
