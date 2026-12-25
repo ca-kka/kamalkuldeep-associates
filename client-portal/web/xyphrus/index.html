@@ -60,6 +60,7 @@ main{max-width:1680px;padding:24px clamp(16px,3vw,36px) 48px}
 <div class="stats"><div class="stat alert"><strong id="errors">0</strong><span>Errors in loaded events</span><div class="stat-foot">Failures reported by the portal</div></div><div class="stat warn"><strong id="warnings">0</strong><span>Warnings in loaded events</span><div class="stat-foot">Events worth reviewing</div></div><div class="stat"><strong id="events">0</strong><span>Events in view</span><div class="stat-foot">After selected filters</div></div><div class="stat"><strong id="active-ops">0</strong><span>Issue patterns</span><div class="stat-foot">Grouped similar failures</div></div></div>
 <div class="content-grid"><section class="panel"><div class="panel-head"><div><h2>What needs attention</h2><p>Similar errors grouped into readable issue patterns.</p></div><span class="tag" id="incident-count">0 patterns</span></div><div class="panel-body"><div id="incident-list" class="incident-list"><div class="empty">Reading recent activity…</div></div></div></section>
 <aside class="panel"><div class="panel-head"><div><h2>Platform understanding</h2><p>What XYphrus can and cannot confirm.</p></div></div><div class="panel-body"><div class="status-row"><b>Database</b><span id="health-database" class="unknown">Not checked</span></div><div class="status-row"><b>Authentication</b><span id="health-authentication" class="unknown">Not checked</span></div><div class="status-row"><b>Storage</b><span id="health-storage" class="unknown">Not checked</span></div><div class="status-row"><b>XYphrus check endpoint</b><span id="health-edgeFunctions" class="unknown">Not checked</span></div><div class="status-row"><b>OneDrive records</b><span id="health-onedrive" class="unknown">Not checked</span></div><p class="explain" id="health-detail" style="margin-top:12px">Independent read-only checks will run after staff sign-in. OneDrive metadata is not a live Microsoft Graph test.</p><p class="subtle" id="health-checked-at">Last check: not yet run</p></div></aside></div>
+<section class="panel" style="margin-top:16px"><div class="panel-head"><div><h2>Incident centre</h2><p>Repeated errors, when they first appeared, and whether they have gone quiet.</p></div><span class="tag" id="incident-status-count">Loading history</span></div><div class="panel-body"><div id="incident-history" class="incident-list"><div class="empty">Incident history will appear after the first health check.</div></div><div class="subtle" id="history-footnote" style="margin-top:12px">A quiet-period resolution means no matching event was seen for 30 minutes. It does not prove the underlying cause has been fixed.</div></div></section>
 <section class="panel table-wrap"><div class="panel-head"><div><h2>Platform activity</h2><p>Every event has a plain-language explanation and expandable technical evidence.</p></div><span id="visible-count" class="subtle"></span></div><div class="table"><table><thead><tr><th>When</th><th>Who / client</th><th>Severity</th><th>What happened</th><th>Technical details</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty" hidden>No events match these filters.</div></div></section>
 </main>
 </div>
@@ -203,11 +204,32 @@ async function checkHealth(){
   }
   detail.textContent=[checks.database?.detail,checks.storage?.detail,checks.onedrive?.detail].filter(Boolean).join(" ");
   stamp.textContent="Last check: "+new Date(result.checkedAt||Date.now()).toLocaleString();
+  renderIncidentHistory(result.incidents,result.history);
  }catch(error){
   for(const key of ["database","authentication","storage","edgeFunctions","onedrive"])setHealthState("health-"+key,"Check failed · unknown","unknown");
   detail.textContent="XYphrus could not complete the independent checks. This does not prove the services are down: "+String(error?.message||"unknown error");
   stamp.textContent="Last check attempt: "+new Date().toLocaleString();
  }
+}
+function renderIncidentHistory(incidents,history){
+ const target=document.querySelector("#incident-history"),count=document.querySelector("#incident-status-count");
+ const items=Array.isArray(incidents)?incidents:[];
+ const open=items.filter(x=>x.status==="open").length;
+ count.textContent=open+" open · "+items.filter(x=>x.status==="resolved").length+" quiet/resolved";
+ if(!items.length){target.innerHTML='<div class="empty">No correlated incidents have been recorded yet.</div>';}
+ else{
+  target.innerHTML=items.map(item=>{
+   const status=item.status==="open"?"Open":"Quiet period";
+   const severity=String(item.severity||"medium").toUpperCase();
+   const first=new Date(item.first_seen).toLocaleString();
+   const last=new Date(item.last_seen).toLocaleString();
+   return '<article class="incident"><div class="incident-top"><strong>'+esc(item.title||"Platform issue")+'</strong><span class="tag">'+esc(status)+'</span></div><p>'+esc(item.summary||"Matching diagnostic events were observed.")+'</p><div class="subtle">'+esc(item.service||"service")+' · '+esc(severity)+' · '+Number(item.occurrences||0)+' distinct event(s)</div><div class="subtle">First seen: '+esc(first)+' · Last seen: '+esc(last)+'</div>'+(item.resolution_note?'<p class="subtle">'+esc(item.resolution_note)+'</p>':'')+'</article>';
+  }).join("");
+ }
+ const timeline=Array.isArray(history)?history:[];
+ const healthy=timeline.filter(x=>x.overall_status==="healthy").length;
+ const degraded=timeline.filter(x=>x.overall_status==="degraded").length;
+ document.querySelector("#history-footnote").textContent=timeline.length+" checks in the last 24 hours · "+healthy+" healthy · "+degraded+" degraded. Incident resolution is based on a quiet period, not a confirmed repair.";
 }
 function scheduleHealth(){clearInterval(healthTimer);healthTimer=setInterval(()=>void checkHealth(),60000)}
 form.addEventListener("submit",async event=>{
