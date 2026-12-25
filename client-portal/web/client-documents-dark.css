@@ -39,3 +39,10 @@ html[data-theme="dark"] .client-empty-files strong{color:#edf4ef}
 html[data-theme="dark"] .client-file-remove{color:#a9b8b0}
 html[data-theme="dark"] .client-upload-message.success{color:#8fd0a9}
 html[data-theme="dark"] .client-upload-message.error{color:#ffaaa0}
+
+/* Document search remains readable in the dark client theme. */
+html[data-theme="dark"] .client-document-search-label{color:#a9b8b0}
+html[data-theme="dark"] .client-document-search{background:#111915;border-color:#40564b;color:#edf4ef}
+html[data-theme="dark"] .client-document-search::placeholder{color:#8fa49a}
+html[data-theme="dark"] .client-document-search:focus{outline-color:#648b78;border-color:#91b5a3}
+html[data-theme="dark"] .client-search-results-note{color:#a9b8b0}
