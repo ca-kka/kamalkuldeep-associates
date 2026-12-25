@@ -236,7 +236,8 @@ function renderIncidentHistory(incidents,history){
    const severity=String(item.severity||"medium").toUpperCase();
    const first=new Date(item.first_seen).toLocaleString();
    const last=new Date(item.last_seen).toLocaleString();
-   return '<article class="incident"><div class="incident-top"><strong>'+esc(item.title||"Platform issue")+'</strong><span class="tag">'+esc(status)+'</span></div><p>'+esc(item.summary||"Matching diagnostic events were observed.")+'</p><div class="subtle">'+esc(item.service||"service")+' · '+esc(severity)+' · '+Number(item.occurrences||0)+' distinct event(s)</div><div class="subtle">First seen: '+esc(first)+' · Last seen: '+esc(last)+'</div>'+(item.resolution_note?'<p class="subtle">'+esc(item.resolution_note)+'</p>':'')+'</article>';
+    const guidance=likelyInspection(item);
+    return '<article class="incident"><div class="incident-top"><strong>'+esc(item.title||"Platform issue")+'</strong><span class="tag">'+esc(status)+'</span></div><p>'+esc(item.summary||"Matching diagnostic events were observed.")+'</p><div class="subtle">'+esc(item.service||"service")+' · '+esc(severity)+' · '+Number(item.occurrences||0)+' distinct event(s)</div><div class="subtle">First seen: '+esc(first)+' · Last seen: '+esc(last)+'</div><div class="cause-note"><span class="evidence-label">'+esc(guidance.confidence)+'</span><br><b>Area to inspect:</b> '+esc(guidance.area)+'<br>'+esc(guidance.next)+'</div>'+(item.resolution_note?'<p class="subtle">'+esc(item.resolution_note)+'</p>':'')+'</article>';
   }).join("");
  }
  const timeline=Array.isArray(history)?history:[];
@@ -267,7 +268,8 @@ function renderDailyBriefing(incidents=[],history=[],checks={},events=[]){
  if(!latest)items.push("<b>Coverage gap:</b> No persisted health-check history was returned. Service state remains unknown until a check succeeds.");
  target.innerHTML=items.map(x=>'<div class="briefing-item">'+x+'</div>').join("");
 }
-\nfunction scheduleHealth(){clearInterval(healthTimer);healthTimer=setInterval(()=>void checkHealth(),60000)}
+
+function scheduleHealth(){clearInterval(healthTimer);healthTimer=setInterval(()=>void checkHealth(),60000)}
 form.addEventListener("submit",async event=>{
   event.preventDefault();
   const email=String(document.querySelector("#diagnostic-email").value||"").trim().toLowerCase();
