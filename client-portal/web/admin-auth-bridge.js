@@ -7,7 +7,7 @@ const MARKER = "kka-tab-session:admin";
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 const coreModules = [
-  "./diagnostic-logger.js?v=20260909-errors3",
+  "./diagnostic-logger.js?v=20261009-errors3",
   "./theme.js?v=20261004-issues29b",
   "./operation-feedback.js?v=20261004-issues29b",
   "./session-route-transition.js?v=20261004-issues29b",
