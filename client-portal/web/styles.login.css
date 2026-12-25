@@ -302,3 +302,33 @@ html[data-theme="dark"] .login-card .secondary{background:#fff !important;color:
 @media(prefers-reduced-motion:reduce){
   .login-card *,.login-card *::before,.login-card *::after{animation:none !important;transition:none !important}
 }
+
+
+/* Login-page theme support. The shared theme toggle remains available on sign-in. */
+body:has(.login-shell) #theme-toggle{display:inline-flex!important;align-items:center;justify-content:center;min-height:38px;padding:9px 13px;border:1px solid #d9e0db;background:#fff;color:#34453c;box-shadow:0 2px 8px rgba(20,34,29,.07)}
+body:has(.login-shell) #theme-toggle:hover{background:#f3f6f3}
+html[data-theme="dark"] .login-shell{background:#111a16!important}
+html[data-theme="dark"] .login-card{background:#19231e!important;border-color:#34463d!important;box-shadow:0 8px 30px rgba(0,0,0,.28)!important}
+html[data-theme="dark"] .login-brand,html[data-theme="dark"] .login-brand>span{color:#d9e9df!important;border-color:#34463d}
+html[data-theme="dark"] .login-brand small{color:#a9bdb1!important}
+html[data-theme="dark"] .login-card .eyebrow{color:#9eb2a6!important}
+html[data-theme="dark"] .login-card h1{color:#edf4ef!important}
+html[data-theme="dark"] .login-card>p.muted:not(.small){color:#b7c5bc!important}
+html[data-theme="dark"] .login-card form label{color:#d7e2da!important}
+html[data-theme="dark"] .login-card form input{background:#111a16!important;color:#edf4ef!important;border-color:#46594f!important}
+html[data-theme="dark"] .login-card form input:focus{border-color:#82b49a!important;outline-color:rgba(130,180,154,.22)!important}
+html[data-theme="dark"] .login-card .password-toggle{color:#b5c8bc!important}
+html[data-theme="dark"] .login-card .password-toggle:hover,html[data-theme="dark"] .login-card .password-toggle[aria-pressed="true"]{background:#293b31!important;color:#d5e8dc!important}
+html[data-theme="dark"] .login-card .primary{background:#477b60!important;color:#fff!important}
+html[data-theme="dark"] .login-card #forgot-password-link{color:#b9d9c5!important}
+html[data-theme="dark"] .login-card #request-access-button,html[data-theme="dark"] .login-card .secondary{background:#202d26!important;color:#dbe8df!important;border-color:#46594f!important}
+html[data-theme="dark"] .login-card #request-access-button:hover{background:#293a30!important}
+html[data-theme="dark"] .login-card .small{color:#a9b8af!important}
+html[data-theme="dark"] .login-card .legal-footer{border-color:#34463d!important}
+html[data-theme="dark"] .login-card .legal-footer a{color:#a9b8af!important}
+html[data-theme="dark"] .login-card .legal-footer a:hover{color:#d5e8dc!important}
+html[data-theme="dark"] body:has(.login-shell) #theme-toggle{background:#202d26!important;color:#e3eee7!important;border-color:#46594f!important}
+html[data-theme="dark"] body:has(.login-shell) #theme-toggle:hover{background:#293a30!important}
+html[data-theme="dark"] .kka-login-processing-card{background:#19231e!important;color:#dce9e1!important;border-color:#34463d!important}
+html[data-theme="dark"] .kka-login-processing-text{color:#a9b8af!important}
+@media(max-width:520px){body:has(.login-shell) #theme-toggle{top:12px;right:12px}}
