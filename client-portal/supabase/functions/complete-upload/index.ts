@@ -72,25 +72,7 @@ Deno.serve(async req => {
     if (upload.completed_at) return json({ error: "Upload was already completed but its document record could not be found." }, 409);
     if (new Date(upload.expires_at) < new Date()) return json({ error: "Upload URL expired; request a new one." }, 410);
 
-    if (upload.proposed_client_id && upload.sha256) {
-      const { data: duplicate, error } = await service.from("documents")
-        .select("id,status,client_id,original_filename,area,financial_year,filing_period,classification_confidence,filing_node_id")
-        .eq("client_id", upload.proposed_client_id).eq("sha256", upload.sha256).is("deleted_at", null).limit(1).maybeSingle();
-      if (error) throw error;
-      if (duplicate) {
-        await service.from("document_uploads").update({ completed_at: new Date().toISOString() }).eq("id", upload.id);
-        return json({
-          state: duplicate.status,
-          documentId: duplicate.id,
-          classification: { clientId: duplicate.client_id, area: duplicate.area, financialYear: duplicate.financial_year, period: duplicate.filing_period, confidence: duplicate.classification_confidence, filingNodeId: duplicate.filing_node_id },
-          oneDrive: null,
-          oneDriveRegistryLinked: await registryExists(service, duplicate.id),
-          requiresReview: duplicate.status === "review",
-          duplicate: true,
-          alreadyFinalized: true,
-        });
-      }
-    }
+    // Do not collapse identical files: staff may intentionally retain multiple copies.
 
     const { data: object, error: downloadError } = await service.storage.from("client-documents").download(upload.object_path);
     if (downloadError || !object) throw new Error("Uploaded object is unavailable.");
