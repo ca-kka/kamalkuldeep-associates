@@ -6,103 +6,67 @@
 <meta name="robots" content="noindex,nofollow">
 <title>KKA Document</title>
 <style>
-html,body{margin:0;width:100%;height:100%;background:#f5f6f7;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-body{display:grid;place-items:center;color:#222}
-#status{padding:24px;text-align:center;max-width:560px}
-.muted{color:#666;margin:8px 0 0}
-#status button{margin-top:16px;padding:10px 16px;border:1px solid #355c49;border-radius:8px;background:#355c49;color:#fff;font:inherit;cursor:pointer}
-iframe{border:0;width:100%;height:100%;display:block}
-img{display:block;max-width:100%;max-height:100vh;object-fit:contain;margin:auto}
+:root{color-scheme:light;--viewer-ink:#1c2923;--viewer-muted:#64736b;--viewer-line:#dce5df;--viewer-paper:#f2f5f3;--viewer-green:#285b43}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;min-height:100%;background:var(--viewer-paper);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--viewer-ink)}
+body{display:flex;flex-direction:column;overflow:hidden}
+.viewer-bar{position:relative;z-index:2;display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--viewer-line);box-shadow:0 2px 10px rgba(20,34,29,.04)}
+.viewer-back,.viewer-download{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 13px;border:1px solid var(--viewer-line);border-radius:9px;background:#fff;color:var(--viewer-ink);font:600 13px inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
+.viewer-download{background:var(--viewer-green);border-color:var(--viewer-green);color:#fff}
+.viewer-back:hover{background:#f2f6f3}.viewer-download:hover{background:#214a37}
+.viewer-title{min-width:0;flex:1;padding:0 6px}.viewer-title strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.viewer-title small{display:block;margin-top:3px;color:var(--viewer-muted);font-size:10px}
+#viewer-content{position:relative;display:flex;align-items:center;justify-content:center;flex:1;min-height:0;overflow:auto;padding:14px}
+#viewer-content iframe{width:100%;height:100%;min-height:0;border:1px solid var(--viewer-line);border-radius:8px;background:#fff}
+#viewer-content img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 8px 30px rgba(20,34,29,.12)}
+#status{padding:24px;text-align:center;max-width:560px;margin:auto;background:#fff;border:1px solid var(--viewer-line);border-radius:14px;box-shadow:0 8px 28px rgba(20,34,29,.05)}
+#status strong{font-size:14px}#status .muted{color:var(--viewer-muted);margin:8px 0 0;font-size:12px;line-height:1.5}
+#status button{margin-top:16px;padding:10px 16px;border:1px solid var(--viewer-green);border-radius:8px;background:var(--viewer-green);color:#fff;font:600 13px inherit;cursor:pointer}
+@media(max-width:600px){.viewer-bar{min-height:56px;padding:8px 10px;gap:7px}.viewer-back,.viewer-download{min-height:36px;padding:7px 9px;font-size:12px}.viewer-title{padding:0 2px}.viewer-title small{font-size:9px}#viewer-content{padding:0}#viewer-content iframe{border:0;border-radius:0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="status"><strong>Opening document…</strong><p class="muted">Please wait.</p></div>
-<script type="module">
+<header class="viewer-bar">
+<a class="viewer-back" href="../client/index.html#documents" ar<script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const status=document.getElementById("status");
+const content=document.getElementById("viewer-content");
+const filename=document.getElementById("viewer-filename");
+const downloadButton=document.getElementById("viewer-download");
 const id=new URLSearchParams(location.search).get("documentId");
-function message(text){status.textContent=text}
+let activeBlob=null,activeUrl=null,activeName="KKA-document";
+function showMessage(title,detail){content.replaceChildren();const card=document.createElement("div");card.id="status";const heading=document.createElement("strong");heading.textContent=title;const note=document.createElement("p");note.className="muted";note.textContent=detail;card.append(heading,note);content.append(card)}
 async function requestWithSession(endpoint,init={},timeoutMs=30000){
-  const current=await supabase.auth.getSession();
-  let token=current.data.session?.access_token;
-  if(!token)throw new Error("Your KKA session has expired. Please sign in again.");
-  const send=accessToken=>{
-    const controller=new AbortController();
-    const timer=setTimeout(()=>controller.abort(),timeoutMs);
-    return fetch(endpoint,{...init,signal:controller.signal,headers:{...(init.headers||{}),Authorization:"Bearer "+accessToken,apikey:SUPABASE_PUBLISHABLE_KEY}})
-      .finally(()=>clearTimeout(timer));
-  };
-  let response;
-  try{response=await send(token)}
-  catch(error){if(error?.name==="AbortError")throw new Error("The document server did not respond within 30 seconds. Please try Download document.");throw error}
-  if(response.status===401||response.status===403){
-    const refreshed=await supabase.auth.refreshSession();
-    token=refreshed.data.session?.access_token;
-    if(token)response=await send(token);
-  }
-  return response;
+ const current=await supabase.auth.getSession();let token=current.data.session?.access_token;
+ if(!token)throw new Error("Your KKA session has expired. Please sign in again.");
+ const send=accessToken=>{const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);return fetch(endpoint,{...init,signal:controller.signal,headers:{...(init.headers||{}),Authorization:"Bearer "+accessToken,apikey:SUPABASE_PUBLISHABLE_KEY}}).finally(()=>clearTimeout(timer))};
+ let response;try{response=await send(token)}catch(error){if(error?.name==="AbortError")throw new Error("The document server did not respond within 30 seconds. Please try again.");throw error}
+ if(response.status===401||response.status===403){const refreshed=await supabase.auth.refreshSession();token=refreshed.data.session?.access_token;if(token)response=await send(token)}
+ return response
 }
-function filenameFrom(response){
-  const header=response.headers.get("Content-Disposition")||"";
-  const utf8=header.match(/filename\\*=UTF-8''([^;]+)/i);
-  if(utf8){try{return decodeURIComponent(utf8[1])}catch{}}
-  return header.match(/filename="([^"]+)"/i)?.[1]||"KKA document";
-}
-async function downloadDocument(){
-  if(!id)throw new Error("Document ID is missing.");
-  const response=await requestWithSession(SUPABASE_URL+"/functions/v1/client-document-access",{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({documentId:id,action:"download_stream"})
-  });
-  if(!response.ok){const result=await response.json().catch(()=>({}));throw new Error(result.error||"The document could not be downloaded.");}
-  const blob=await response.blob();
-  if(!blob.size)throw new Error("The document download was empty.");
-  const url=URL.createObjectURL(blob),link=document.createElement("a");
-  link.href=url;link.download=filenameFrom(response);document.body.appendChild(link);link.click();link.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),120000);
-  message("Download started.");
-}
-function offerDownload(text){
-  status.replaceChildren();
-  const heading=document.createElement("strong");heading.textContent=text;
-  const detail=document.createElement("p");detail.className="muted";detail.textContent="You can download it securely from the KKA portal.";
-  const button=document.createElement("button");button.type="button";button.textContent="Download document";
-  button.addEventListener("click",()=>downloadDocument().catch(error=>message(error instanceof Error?error.message:"The document could not be downloaded.")));
-  status.append(heading,detail,button);
-}
+function filenameFrom(response){const header=response.headers.get("Content-Disposition")||"";const utf8=header.match(/filename\*=UTF-8''([^;]+)/i);if(utf8){try{return decodeURIComponent(utf8[1])}catch{}}return header.match(/filename="([^"]+)"/i)?.[1]||"KKA document"}
+function saveBlob(){if(!activeBlob)return;const url=URL.createObjectURL(activeBlob),link=document.createElement("a");link.href=url;link.download=activeName;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),120000)}
+downloadButton.addEventListener("click",saveBlob);
 async function openDocument(){
-  if(!id){message("Document ID is missing.");return}
-  try{
-    const response=await requestWithSession(SUPABASE_URL+"/functions/v1/client-document-access",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({documentId:id,action:"download_stream"})
-    });
-    if(!response.ok){
-      const result=await response.json().catch(()=>({}));
-      throw new Error(result.error||"The document could not be opened.");
-    }
-    const bytes=await response.arrayBuffer();
-    if(bytes.byteLength<3)throw new Error("The document response was empty.");
-    const probe=new Uint8Array(bytes.slice(0,Math.min(bytes.byteLength,1024)));
-    let pdf=false;
-    for(let i=0;i<=probe.length-5;i++)if(probe[i]===37&&probe[i+1]===80&&probe[i+2]===68&&probe[i+3]===70&&probe[i+4]===45){pdf=true;break}
-    const type=(response.headers.get("Content-Type")||"application/octet-stream").split(";")[0].toLowerCase();
-    const jpeg=type==="image/jpeg"&&probe[0]===255&&probe[1]===216&&probe[2]===255;
-    const png=type==="image/png"&&probe.length>=8&&probe[0]===137&&probe[1]===80&&probe[2]===78&&probe[3]===71&&probe[4]===13&&probe[5]===10&&probe[6]===26&&probe[7]===10;
-    if(!(pdf&&type==="application/pdf")&&!jpeg&&!png){offerDownload("This file cannot be previewed in the portal.");return}
-    const url=URL.createObjectURL(new Blob([bytes],{type}));
-    document.title=filenameFrom(response);
-    if(pdf){window.location.href=url;setTimeout(()=>URL.revokeObjectURL(url),120000);return}
-    document.body.innerHTML="<img alt=\"KKA document\" style=\"display:block;max-width:100%;max-height:100vh;margin:auto\" src=\""+url+"\">";
-  }catch(error){
-    offerDownload(error instanceof Error?error.message:"The document could not be opened.");
-  }
+ if(!id){showMessage("Document ID is missing.","Return to the document library and open the file again.");return}
+ try{
+  const response=await requestWithSession(SUPABASE_URL+"/functions/v1/client-document-access",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({documentId:id,action:"download_stream"})});
+  if(!response.ok){const result=await response.json().catch(()=>({}));throw new Error(result.error||"The document could not be opened.")}
+  activeBlob=await response.blob();if(!activeBlob.size)throw new Error("The document response was empty.");
+  activeName=filenameFrom(response);filename.textContent=activeName;document.title=activeName;downloadButton.disabled=false;
+  const type=(response.headers.get("Content-Type")||activeBlob.type||"application/octet-stream").split(";")[0].toLowerCase();
+  const bytes=new Uint8Array(await activeBlob.slice(0,1024).arrayBuffer());let pdf=false;
+  for(let i=0;i<=bytes.length-5;i++)if(bytes[i]===37&&bytes[i+1]===80&&bytes[i+2]===68&&bytes[i+3]===70&&bytes[i+4]===45){pdf=true;break}
+  const jpeg=type==="image/jpeg"&&bytes[0]===255&&bytes[1]===216&&bytes[2]===255;
+  const png=type==="image/png"&&bytes.length>=8&&bytes[0]===137&&bytes[1]===80&&bytes[2]===78&&bytes[3]===71&&bytes[4]===13&&bytes[5]===10&&bytes[6]===26&&bytes[7]===10;
+  if(!(pdf&&type==="application/pdf")&&!jpeg&&!png){showMessage("Preview is not available for this file type.","Use Download to save this document securely, then open it with a compatible app.");return}
+  activeUrl=URL.createObjectURL(activeBlob);content.replaceChildren();
+  if(pdf){const frame=document.createElement("iframe");frame.title="PDF document preview";frame.src=activeUrl;content.append(frame);return}
+  const image=document.createElement("img");image.alt=activeName;image.src=activeUrl;content.append(image);
+ }catch(error){showMessage("The document could not be opened.",error instanceof Error?error.message:"Please return to the document library and try again.")}
 }
-openDocument().catch(error=>message(error instanceof Error?error.message:"The document could not be opened."));
+window.addEventListener("pagehide",()=>{if(activeUrl)URL.revokeObjectURL(activeUrl)});
+openDocument();
 </script>
 </body>
 </html>
