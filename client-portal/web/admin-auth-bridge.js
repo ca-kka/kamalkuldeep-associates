@@ -6,14 +6,17 @@ const supabase = createSupabaseClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const MARKER = "kka-tab-session:admin";
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-const featureModules = [
-  "./diagnostic-logger.js?v=20261009-errors3",
+const coreModules = [
+  "./diagnostic-logger.js?v=20260909-errors3",
   "./theme.js?v=20261004-issues29b",
   "./operation-feedback.js?v=20261004-issues29b",
   "./session-route-transition.js?v=20261004-issues29b",
   "./session-security.js?v=20261009-multitab1",
   "./session-settings.js?v=20261004-issues29b",
-  "./dashboard-live.js?v=20261004-issues29b",
+  "./dashboard-live.js?v=20261225-premium1"
+];
+
+const featureModules = [
   "./portal-access-admin.js?v=20261004-issues29b",
   "./staff-access.js?v=20261004-issues29b",
   "./storage-view.js?v=20261004-issues29b",
@@ -32,9 +35,10 @@ const featureModules = [
   "./mobile-menu.js?v=20261004-issues29b",
   "./admin-portal-feedback.js?v=20261004-issues29b",
   "./admin/family-client-bridge.js?v=20261009-family-manage1",
-  "./admin/client-creation.js?v=20261011-create-progress2",
-  "./app.js?v=20261008-live-directory1"
+  "./admin/client-creation.js?v=20261011-create-progress2"
 ];
+
+const appModule = "./app.js?v=20261008-live-directory1";
 
 async function stableSession() {
   for (let i = 0; i < 4; i += 1) {
@@ -108,9 +112,11 @@ async function boot() {
     if (!hasLoginTabMarker() && !hasActivePortalTab("admin")) return rejectUnownedSession();
     registerPortalTab("admin", { updateMarker: !hasLoginTabMarker() });
 
-    for (const path of featureModules) {
-      await loadFeatureModule(path);
-    }
+    // Keep security and shared UI foundations ordered; independent feature modules
+    // can then be fetched concurrently instead of serially blocking startup.
+    for (const path of coreModules) await loadFeatureModule(path);
+    await Promise.all(featureModules.map(loadFeatureModule));
+    await loadFeatureModule(appModule);
 
     window.dispatchEvent(new CustomEvent("kka:admin-ready", {
       detail: { userId: session.user.id, role: profile.role }
