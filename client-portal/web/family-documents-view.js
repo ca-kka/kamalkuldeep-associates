@@ -15,7 +15,7 @@ async function secureDownload(documentId){const {data:{session}}=await supabase.
 async function openDocument(id){
  const doc=currentDocs.find(item=>item.id===id);
  if(!doc)throw new Error("The selected document is no longer available. Refresh and try again.");
- const viewerUrl="../document-viewer.html?documentId="+encodeURIComponent(id)+"&v=20261008-doc-openfix1";
+ const viewerUrl="../document-viewer.html?documentId="+encodeURIComponent(id)+"&v=20261225-responsive-viewer1";
  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
   location.assign(viewerUrl);
   return;
