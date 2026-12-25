@@ -4,3 +4,28 @@
 .sidebar>.legal-footer a:hover{color:#fff!important;background:transparent!important;text-decoration:underline!important;transform:none!important}
 .kka-client-progress{position:fixed;z-index:9999;left:264px;right:0;top:0;height:3px;opacity:0;pointer-events:none;transition:opacity .18s ease}.kka-client-progress.is-active{opacity:1}.kka-client-progress-track{display:block;width:100%;height:100%;overflow:hidden;background:rgba(30,73,61,.10)}.kka-client-progress-track i{display:block;width:32%;height:100%;background:var(--forest);animation:kka-client-progress 1.05s ease-in-out infinite}@keyframes kka-client-progress{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}.kka-client-progress-label{position:absolute;right:16px;top:8px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:11px;font-weight:700;color:var(--forest);box-shadow:0 5px 18px rgba(20,34,29,.10)}
 @media(max-width:760px){.kka-client-progress{left:0}.kka-client-progress-label{right:12px}}
+
+
+/* Client workspace visual refresh */
+.portal-main{max-width:1280px!important;padding:clamp(20px,3vw,38px)!important}
+.portal-main h1{letter-spacing:-.035em!important;font-weight:730!important}
+.portal-main .panel{border-radius:16px!important;box-shadow:0 8px 26px rgba(20,34,29,.055)!important}
+.client-profile-bar{border-radius:14px!important;padding:13px 16px!important;box-shadow:0 5px 18px rgba(20,34,29,.035)}
+.client-profile-bar label{font-size:12px;font-weight:700;color:var(--muted)}
+.client-profile-select{border-radius:10px!important;min-height:44px!important}
+.client-home-header{align-items:center!important;margin-bottom:22px!important}
+.client-home-header h1{margin:5px 0 7px!important}
+.client-home-grid{gap:18px!important}
+.client-welcome-card,.client-action-card{min-height:220px!important;padding:clamp(20px,2.4vw,30px)!important}
+.client-welcome-card{background:linear-gradient(145deg,var(--white),var(--soft))!important}
+.client-action-card{border-color:rgba(47,105,81,.2)!important}
+.client-identity span{border-radius:9px!important;font-weight:650!important}
+.client-home-actions button{min-height:42px!important;border-radius:9px!important}
+.client-status-card{padding:20px 24px!important;border-radius:14px!important}
+.client-status-card h2{font-size:18px!important}
+.kka-client-share-notice{position:fixed;z-index:10020;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;pointer-events:none;max-width:min(560px,calc(100vw - 32px));padding:13px 17px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);box-shadow:0 12px 38px rgba(0,0,0,.18);font-size:13px;line-height:1.45;transition:opacity .18s ease,transform .18s ease}
+.kka-client-share-notice.is-visible{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.portal-main{padding:18px 14px 28px!important}.client-home-header{align-items:flex-start!important}.client-welcome-card,.client-action-card{min-height:0!important}.client-status-card{padding:17px!important}}
+html[data-theme="dark"] .client-welcome-card{background:linear-gradient(145deg,#17221d,#192720)!important}
+html[data-theme="dark"] .client-action-card{border-color:#3d5b4d!important}
+html[data-theme="dark"] .kka-client-share-notice{background:#1a2721;color:#edf4ef;border-color:#40574b}
