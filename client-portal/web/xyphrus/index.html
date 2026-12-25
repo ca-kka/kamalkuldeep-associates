@@ -169,7 +169,8 @@ async function load(){
     const clientName=getClientName(x);
     return !needle||[clientName,x.operation,x.message,x.request_id,x.page,x.path,JSON.stringify(x.details)].join(" ").toLowerCase().includes(needle);
   });
-  window.xyphrusLoadedEvents=filtered;\n   const errorCount=filtered.filter(x=>x.level==="error").length,warnCount=filtered.filter(x=>x.level==="warn").length;
+  window.xyphrusLoadedEvents=filtered;
+   const errorCount=filtered.filter(x=>x.level==="error").length,warnCount=filtered.filter(x=>x.level==="warn").length;
   const patterns=new Map();
   for(const x of filtered.filter(x=>x.level==="error"||x.level==="warn")){
     const key=[x.operation||"unknown",String(x.message||"Event reported").toLowerCase().replace(/https?:\/\/\S+/g,"[url]").slice(0,100)].join("|");
@@ -217,7 +218,8 @@ async function checkHealth(){
   }
   detail.textContent=[checks.database?.detail,checks.storage?.detail,checks.onedrive?.detail].filter(Boolean).join(" ");
   stamp.textContent="Last check: "+new Date(result.checkedAt||Date.now()).toLocaleString();
-  renderIncidentHistory(result.incidents,result.history);\n   renderDailyBriefing(result.incidents||[],result.history||[],checks,window.xyphrusLoadedEvents||[]);
+  renderIncidentHistory(result.incidents,result.history);
+   renderDailyBriefing(result.incidents||[],result.history||[],checks,window.xyphrusLoadedEvents||[]);
  }catch(error){
   for(const key of ["database","authentication","storage","edgeFunctions","onedrive"])setHealthState("health-"+key,"Check failed · unknown","unknown");
   detail.textContent="XYphrus could not complete the independent checks. This does not prove the services are down: "+String(error?.message||"unknown error");
