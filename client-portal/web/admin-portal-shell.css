@@ -4,3 +4,86 @@
 .sidebar>.legal-footer a:hover{color:#fff!important;background:transparent!important;text-decoration:underline!important;transform:none!important}
 .kka-admin-progress{position:fixed;z-index:9999;left:264px;right:0;top:0;height:3px;opacity:0;pointer-events:none;transition:opacity .18s ease}.kka-admin-progress.is-active{opacity:1}.kka-admin-progress-track{display:block;width:100%;height:100%;overflow:hidden;background:rgba(30,73,61,.10)}.kka-admin-progress-track i{display:block;width:32%;height:100%;background:var(--forest);animation:kka-admin-progress 1.05s ease-in-out infinite}@keyframes kka-admin-progress{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}.kka-admin-progress-label{position:absolute;right:16px;top:8px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:11px;font-weight:700;color:var(--forest);box-shadow:0 5px 18px rgba(20,34,29,.10)}
 @media(max-width:760px){.kka-admin-progress{left:0}.kka-admin-progress-label{right:12px}}
+
+
+/* Premium admin experience: quieter surfaces, stronger hierarchy and refined motion. */
+:root{
+  --kka-admin-ink:#14251e;
+  --kka-admin-muted:#6d7b73;
+  --kka-admin-border:rgba(34,72,57,.11);
+  --kka-admin-shadow:0 14px 38px rgba(20,40,30,.055);
+}
+body{background:radial-gradient(ellipse at 82% 0%,rgba(218,232,221,.48),transparent 34%),#f5f7f4}
+.portal-shell{min-height:100dvh}
+.sidebar{
+  background:linear-gradient(165deg,#173e32 0%,#1e493d 52%,#173b31 100%);
+  border-right:1px solid rgba(255,255,255,.08);
+  box-shadow:8px 0 30px rgba(18,44,33,.055);
+  padding-top:30px;
+}
+.sidebar .brand{letter-spacing:.09em}
+.sidebar nav[aria-label="Admin navigation"]{gap:7px}
+.sidebar nav[aria-label="Admin navigation"] a{
+  position:relative;
+  border:1px solid transparent;
+  border-radius:10px;
+  padding:12px 14px 12px 16px;
+  color:rgba(239,248,241,.76);
+  font-size:13px;
+  letter-spacing:.005em;
+}
+.sidebar nav[aria-label="Admin navigation"] a.active{
+  color:#fff;
+  background:linear-gradient(100deg,rgba(255,255,255,.16),rgba(255,255,255,.075));
+  border-color:rgba(255,255,255,.11);
+  box-shadow:inset 3px 0 0 #c7dfc9,0 5px 18px rgba(8,28,19,.10);
+}
+.sidebar nav[aria-label="Admin navigation"] a:hover:not(.active){
+  color:#fff;background:rgba(255,255,255,.075);transform:translateX(2px)
+}
+.portal-main{max-width:1720px;margin-inline:auto;padding-top:38px}
+.portal-main>header{align-items:center;margin-bottom:4px}
+.portal-main h1{font-size:clamp(30px,2.4vw,38px);letter-spacing:-.035em;line-height:1.12}
+.portal-main h2{letter-spacing:-.025em}
+.portal-main .eyebrow{letter-spacing:.16em;font-size:9px}
+.stats{gap:16px;margin-top:30px;margin-bottom:18px}
+.stats article,.panel{
+  border-color:var(--kka-admin-border);
+  border-radius:15px;
+  box-shadow:var(--kka-admin-shadow);
+}
+.stats article{
+  position:relative;overflow:hidden;
+  padding:20px 22px;min-height:132px;
+  background:linear-gradient(145deg,#fff 0%,#fcfdfb 100%);
+}
+.stats article:after{
+  content:"";position:absolute;inset:0 auto 0 0;width:3px;
+  background:linear-gradient(180deg,#7ba18a,#d8e6da);opacity:.75
+}
+.stats p{font-size:12px;letter-spacing:.015em;color:#66766d}
+.stats strong{font-size:35px;letter-spacing:-.045em;margin:13px 0 6px}
+.grid{gap:18px}
+.panel{padding:24px 26px}
+.review,.taxonomy{min-height:250px}
+.activity{margin-top:18px}
+.activity table{border-collapse:separate;border-spacing:0}
+.activity th{padding:12px 10px;background:#f8faf8}
+.activity th:first-child{border-radius:8px 0 0 0}
+.activity th:last-child{border-radius:0 8px 0 0}
+.activity td{padding:15px 10px}
+.activity tbody tr:hover td{background:#f8faf8}
+.profile-trigger{border-color:rgba(34,72,57,.13);box-shadow:0 4px 16px rgba(20,40,30,.045)}
+.profile-trigger .profile-avatar{background:linear-gradient(145deg,#285b4c,#173e32);box-shadow:0 3px 9px rgba(30,73,61,.18)}
+.page-actions .secondary{border-color:rgba(34,72,57,.18)}
+.kka-admin-progress-track{background:rgba(30,73,61,.08)}
+@media(min-width:1500px){.portal-main{padding-left:54px;padding-right:54px}.stats{gap:18px}.grid{gap:20px}}
+@media(max-width:1050px){.portal-main{padding-top:28px}}
+@media(max-width:700px){
+  .sidebar{box-shadow:0 8px 22px rgba(18,44,33,.08)}
+  .sidebar nav[aria-label="Admin navigation"] a{padding:10px 12px;font-size:12px}
+  .portal-main{padding-top:24px}
+  .stats article{min-height:116px}
+  .panel{padding:19px}
+}
+@media(prefers-reduced-motion:reduce){.stats article,.panel{animation:none!important}}
