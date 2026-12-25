@@ -23,7 +23,6 @@ const featureModules = [
   "./storage-monitor.js?v=20261004-issues29b",
   "./document-uploader.js?v=20261225-queue-remove1",
   "./filing-structure-uploader.js?v=20261225-queue-remove1",
-  "./documents-browser.js?v=20261008-docs3",
   "./onedrive-directory.js?v=20261009-portalpatch1",
   "./pan-assessment.js?v=20261004-issues29b",
   "./review-queue.js?v=20261004-issues29b",
@@ -38,7 +37,7 @@ const featureModules = [
   "./admin/client-creation.js?v=20261011-create-progress2"
 ];
 
-const appModule = "./app.js?v=20261225-admin-ux2";
+const appModule = "./app.js?v=20261225-doclib-clean1";
 
 async function stableSession() {
   for (let i = 0; i < 4; i += 1) {
