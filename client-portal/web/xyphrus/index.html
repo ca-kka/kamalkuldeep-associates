@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>KKA System Diagnostics</title>
+<title>XYphrus · KKA Intelligence</title>
 <style>
 :root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#0b1110;color:#e8f0ec}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1110,#111b17);min-height:100vh}
@@ -20,6 +20,16 @@ table{border-collapse:collapse;width:100%;min-width:1220px}th,td{text-align:left
 .empty{padding:40px;text-align:center;color:#91a39a}#count{margin-left:auto}
 [hidden]{display:none!important}
 .auth-shell{min-height:100vh;display:grid;place-items:center;padding:24px}.auth-card{width:min(440px,100%);padding:32px;border:1px solid #26352f;border-radius:16px;background:#101a16;box-shadow:0 24px 80px rgba(0,0,0,.3)}.auth-card h1{margin:0 0 8px}.auth-card form{display:grid;gap:14px;margin-top:22px}.auth-card label{display:grid;gap:7px;font-size:13px;color:#b9c8c1}.auth-card input{width:100%;min-width:0}.auth-card button{width:100%;margin-top:4px}.auth-message{min-height:20px;color:#ff9c8f;font-size:13px;line-height:1.45}.auth-message.success{color:#9be0b4}.auth-note{color:#91a39a;font-size:12px;line-height:1.55;margin-bottom:0}.auth-card a{color:#9be0b4}
+
+/* XYphrus intelligence workspace */
+body{background:#080f0d;color:#edf5f0}
+header{padding:20px clamp(16px,3vw,36px);border-color:#263a31}
+main{max-width:1680px;padding:24px clamp(16px,3vw,36px) 48px}
+.brandline{display:flex;align-items:center;gap:12px}.brandmark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#193b2c;border:1px solid #37644d;color:#b8f0ca;font-weight:800;letter-spacing:-1px}
+.kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8ca99a;font-weight:700}.headrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.headrow h1{font-size:23px;letter-spacing:-.035em}.head-actions{display:flex;gap:8px;align-items:center}.primary{background:#b7edc8;color:#10251a;border-color:#b7edc8;font-weight:700}.primary:hover{background:#d0f6dc}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:14px;margin:20px 0}.hero-card,.panel,.stat{border:1px solid #273b31;border-radius:16px;background:linear-gradient(145deg,#122019,#0e1814);box-shadow:0 12px 34px rgba(0,0,0,.12)}.hero-card{padding:22px}.hero-card h2{font-size:clamp(20px,2vw,28px);letter-spacing:-.04em;margin:7px 0 8px}.hero-copy{max-width:760px;color:#a8bbb0;font-size:14px;line-height:1.65}.state-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #765c2c;color:#f0d49b;background:#392e19;padding:6px 10px;border-radius:99px;font-size:11px;font-weight:700}.state-dot{width:7px;height:7px;border-radius:50%;background:#e9bc62}.hero-side{padding:20px;border:1px solid #273b31;border-radius:16px;background:#101b16;display:flex;flex-direction:column;justify-content:space-between;gap:16px}.hero-side strong{font-size:14px}.hero-side p{color:#9db1a5;font-size:12px;line-height:1.6;margin:6px 0 0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}.stat{padding:17px 18px;min-width:0}.stat strong{font-size:28px;letter-spacing:-.04em}.stat span{display:block;font-size:11px;color:#9cb1a5;margin-top:5px}.stat .stat-foot{font-size:10px;color:#71897b;margin-top:9px}.stat.alert strong{color:#ffb4a7}.stat.warn strong{color:#f0d49b}.content-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,.8fr);gap:14px;align-items:start}.panel{overflow:hidden}.panel-head{padding:17px 18px;border-bottom:1px solid #26382f;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.panel-head h2{font-size:14px;margin:0}.panel-head p{font-size:11px;color:#8fa499;margin:4px 0 0}.panel-body{padding:16px 18px}.incident-list{display:grid;gap:9px}.incident{padding:12px;border:1px solid #293c32;border-radius:11px;background:#101a15}.incident-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.incident strong{font-size:12px}.incident p{font-size:11px;color:#a7b8ae;line-height:1.55;margin:7px 0 0}.tag{font-size:10px;border-radius:99px;padding:4px 7px;background:#28372f;color:#c2d2c8;white-space:nowrap}.tag.bad{background:#402824;color:#ffc1b6}.tag.caution{background:#3a321f;color:#f2d99e}.tag.good{background:#1d3a2a;color:#b9ebc9}.explain{color:#b8c9bf;font-size:12px;line-height:1.6}.explain b{color:#eaf4ee}.status-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #24352c;font-size:12px}.status-row:last-child{border:0}.status-row span{color:#8fa499}.unknown{color:#f0d49b;font-weight:700}.toolbar{margin:14px 0 0}.toolbar input{flex:1;min-width:min(260px,100%)}.table{border:1px solid #293b32;border-radius:14px;background:#0d1712}table{min-width:1100px}th{background:#15231b;color:#9fb5a7}td{font-size:12px;color:#d0ddd5}tr:hover{background:#15231b}.event-title{font-weight:650;color:#e9f2ec}.event-sub{display:block;color:#8fa499;font-size:10px;margin-top:4px}.level-chip{display:inline-block;padding:4px 7px;border-radius:99px;font-size:10px;font-weight:700;background:#25352c;color:#c4d5ca}.level-chip.error{background:#442923;color:#ffc0b5}.level-chip.warn{background:#3b321f;color:#f1d99c}.level-chip.info{background:#20362e;color:#b9ddc7}.details{max-width:440px;color:#9eb1a6}.empty{padding:35px;text-align:center}.section-label{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#7f9a8a;font-weight:700;margin-bottom:10px}.subtle{font-size:11px;color:#81968a}.toolbar button,.toolbar select,.toolbar input{min-height:39px}.toolbar button{padding-inline:14px}.refresh-time{font-size:10px;color:#82988b}.table-wrap{margin-top:14px}.detail-json{white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.6 ui-monospace,monospace;color:#a9beb1;background:#09110d;border-radius:9px;padding:12px;margin-top:8px}.event-details summary{cursor:pointer;color:#a9d7b8;font-size:11px}.auth-card{background:#101b15;border-color:#2c4034}.auth-card h1{letter-spacing:-.03em}
+@media(max-width:900px){.hero,.content-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.hero-card,.hero-side{padding:16px}.panel-head,.panel-body{padding:14px}}
 </style>
 </head>
 <body>
@@ -38,15 +48,20 @@ table{border-collapse:collapse;width:100%;min-width:1220px}th,td{text-align:left
   </div>
 </section>
 <div id="diagnostics-app" hidden>
-<header><div style="display:flex;align-items:center;gap:15px"><div><h1>System Diagnostics</h1><div class="muted">KKA portal diagnostic stream · staff access</div></div><span id="count" class="muted"></span><button id="sign-out" type="button">Sign out</button></div>
+<header><div class="headrow"><div class="brandline"><div class="brandmark">X</div><div><div class="kicker">KKA · Platform intelligence</div><h1>XYphrus</h1><div class="muted">Your platform's operational brain</div></div></div><div class="head-actions"><span id="count" class="refresh-time"></span><button id="refresh" class="primary" type="button">Refresh intelligence</button><button id="sign-out" type="button">Sign out</button></div></div>
 <div class="toolbar">
 <input id="search" placeholder="Search client, operation, message, request ID…">
 <select id="level"><option value="">All levels</option><option value="error">Errors</option><option value="warn">Warnings</option><option value="info">Info</option><option value="debug">Debug</option></select>
 <select id="limit"><option>100</option><option>250</option><option>500</option><option>1000</option></select>
-<button id="refresh">Refresh</button><button id="live">Live: ON</button>
+<button id="live">Live updates: ON</button>
 </div></header>
-<main><div class="stats"><div class="stat"><strong id="errors">0</strong><span>Errors</span></div><div class="stat"><strong id="warnings">0</strong><span>Warnings</span></div><div class="stat"><strong id="events">0</strong><span>Loaded events</span></div></div>
-<div class="table"><table><thead><tr><th>Time</th><th>Client</th><th>Level</th><th>Operation</th><th>Status</th><th>HTTP</th><th>Message</th><th>Request ID</th><th>Page</th><th>Details</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty" hidden>No diagnostic events found.</div></div></main>
+<main>
+<section class="hero"><div class="hero-card"><div class="kicker">Operational briefing</div><div id="overall-state" class="state-pill"><i class="state-dot"></i> Monitoring evidence only</div><h2 id="brief-title">Understanding your platform…</h2><p id="brief-copy" class="hero-copy">XYphrus is reading recent activity and translating technical events into operational language.</p></div><aside class="hero-side"><div><div class="kicker">Important distinction</div><strong>Activity is not the same as health.</strong><p>These records tell us what the portal reported. They do not independently prove that every service is working right now.</p></div><div class="subtle" id="coverage-note">Live service checks: not yet configured</div></aside></section>
+<div class="stats"><div class="stat alert"><strong id="errors">0</strong><span>Errors in loaded events</span><div class="stat-foot">Failures reported by the portal</div></div><div class="stat warn"><strong id="warnings">0</strong><span>Warnings in loaded events</span><div class="stat-foot">Events worth reviewing</div></div><div class="stat"><strong id="events">0</strong><span>Events in view</span><div class="stat-foot">After selected filters</div></div><div class="stat"><strong id="active-ops">0</strong><span>Issue patterns</span><div class="stat-foot">Grouped similar failures</div></div></div>
+<div class="content-grid"><section class="panel"><div class="panel-head"><div><h2>What needs attention</h2><p>Similar errors grouped into readable issue patterns.</p></div><span class="tag" id="incident-count">0 patterns</span></div><div class="panel-body"><div id="incident-list" class="incident-list"><div class="empty">Reading recent activity…</div></div></div></section>
+<aside class="panel"><div class="panel-head"><div><h2>Platform understanding</h2><p>What XYphrus can and cannot confirm.</p></div></div><div class="panel-body"><div class="status-row"><b>Portal event collection</b><span class="good">Receiving records</span></div><div class="status-row"><b>Authentication service</b><span class="unknown">Not independently checked</span></div><div class="status-row"><b>Database & storage</b><span class="unknown">Not independently checked</span></div><div class="status-row"><b>External integrations</b><span class="unknown">Not independently checked</span></div><p class="explain" style="margin-top:12px">These are deliberately marked <b>unknown</b> until independent checks are implemented. XYphrus will not guess that a service is healthy.</p></div></aside></div>
+<section class="panel table-wrap"><div class="panel-head"><div><h2>Platform activity</h2><p>Every event has a plain-language explanation and expandable technical evidence.</p></div><span id="visible-count" class="subtle"></span></div><div class="table"><table><thead><tr><th>When</th><th>Who / client</th><th>Severity</th><th>What happened</th><th>Technical details</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty" hidden>No events match these filters.</div></div></section>
+</main>
 </div>
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
@@ -99,6 +114,26 @@ async function resolveClientNames(logs){
   }
   return result;
 }
+function explainEvent(operation,message){
+ const op=String(operation||"").toLowerCase(),msg=String(message||"").toLowerCase();
+ if(op.includes("upload")||msg.includes("upload"))return "A document upload encountered a problem";
+ if(op.includes("login")||op.includes("auth")||msg.includes("sign in"))return "A sign-in or access check needs review";
+ if(op.includes("download")||op.includes("document")||msg.includes("document"))return "A document action needs review";
+ if(op.includes("onedrive")||msg.includes("onedrive"))return "The OneDrive connection reported a problem";
+ if(op.includes("fetch")||op.includes("network")||msg.includes("failed to fetch"))return "A connection to a service failed";
+ if(op.includes("javascript")||op.includes("rejection"))return "A portal feature encountered an unexpected error";
+ if(op.includes("api")||msg.includes("http"))return "A portal request was not completed";
+ return message||"A platform event was recorded";
+}
+function plainImpact(operation,message){
+ const op=String(operation||"").toLowerCase(),msg=String(message||"").toLowerCase();
+ if(op.includes("upload")||msg.includes("upload"))return "The document may not have reached the portal. Check the upload and try again if appropriate.";
+ if(op.includes("login")||op.includes("auth"))return "The user may have been unable to access the requested area. Check whether this was expected.";
+ if(op.includes("onedrive")||msg.includes("onedrive"))return "Files or folder information from OneDrive may not have loaded.";
+ if(op.includes("document")||op.includes("download"))return "The document may not have opened or downloaded successfully.";
+ if(op.includes("network")||msg.includes("failed to fetch"))return "The browser could not complete a connection. The cause may be temporary or service-side.";
+ return "Review the technical evidence before deciding whether action is required.";
+}
 async function load(){
   const n=Number(limit.value)||100;
   let q=supabase.from("system_diagnostic_logs").select("*").order("created_at",{ascending:false}).limit(n);
@@ -121,18 +156,26 @@ async function load(){
     return !needle||[clientName,x.operation,x.message,x.request_id,x.page,x.path,JSON.stringify(x.details)].join(" ").toLowerCase().includes(needle);
   });
   const errorCount=filtered.filter(x=>x.level==="error").length,warnCount=filtered.filter(x=>x.level==="warn").length;
-  document.querySelector("#errors").textContent=errorCount;document.querySelector("#warnings").textContent=warnCount;document.querySelector("#events").textContent=filtered.length;document.querySelector("#count").textContent="Updated "+new Date().toLocaleTimeString();
+  const patterns=new Map();
+  for(const x of filtered.filter(x=>x.level==="error"||x.level==="warn")){
+    const key=[x.operation||"unknown",String(x.message||"Event reported").toLowerCase().replace(/https?:\/\/\S+/g,"[url]").slice(0,100)].join("|");
+    const item=patterns.get(key)||{operation:x.operation||"Platform issue",message:x.message||"An issue was reported",count:0,last:x.created_at,level:x.level,examples:[]};
+    item.count++;if(new Date(x.created_at)>new Date(item.last))item.last=x.created_at;if(x.level==="error")item.level="error";if(item.examples.length<3)item.examples.push(x);patterns.set(key,item);
+  }
+  const incidents=[...patterns.values()].sort((a,b)=>b.count-a.count).slice(0,6);
+  document.querySelector("#errors").textContent=errorCount;document.querySelector("#warnings").textContent=warnCount;document.querySelector("#events").textContent=filtered.length;document.querySelector("#active-ops").textContent=incidents.length;document.querySelector("#count").textContent="Updated "+new Date().toLocaleTimeString();document.querySelector("#visible-count").textContent=filtered.length+" events shown";document.querySelector("#incident-count").textContent=incidents.length+" patterns";
+  const briefTitle=errorCount?errorCount+" reported failure"+(errorCount===1?"":"s")+" need review":warnCount?warnCount+" warning"+(warnCount===1?"":"s")+" worth reviewing":"No errors in the events currently shown";
+  document.querySelector("#brief-title").textContent=briefTitle;
+  document.querySelector("#brief-copy").textContent=filtered.length+" diagnostic events are currently visible. "+(errorCount?"XYphrus found reported failures and grouped similar events below.":"No error-level events were found in this view; this does not confirm that all platform services are healthy.")+" Review the issue patterns and open an event for technical evidence.";
+  const state=document.querySelector("#overall-state");state.innerHTML='<i class="state-dot"></i> '+(errorCount?"Reported failures found":warnCount?"Warnings found":"Monitoring evidence only");
+  const incidentList=document.querySelector("#incident-list");
+  incidentList.innerHTML=incidents.length?incidents.map(item=>'<article class="incident"><div class="incident-top"><strong>'+esc(explainEvent(item.operation,item.message))+'</strong><span class="tag '+(item.level==="error"?"bad":"caution")+'">'+item.count+' event'+(item.count===1?"":"s")+'</span></div><p>'+esc(plainImpact(item.operation,item.message))+' Last reported: '+esc(new Date(item.last).toLocaleString())+'</p></article>').join(""):'<div class="empty">No warning or error patterns in the events currently shown.</div>';
   empty.hidden=filtered.length!==0;
   rows.innerHTML=filtered.map(x=>{
-    const clientName=getClientName(x);
-    const clientClass=clientName==="—"?"client missing":"client";
-    return "<tr title=\"Click for full diagnostic details\" data-id=\""+esc(x.id)+"\">"+
-      "<td class=\"mono\">"+esc(new Date(x.created_at).toLocaleString())+"</td>"+
-      "<td class=\""+clientClass+"\">"+esc(clientName)+"</td>"+
-      "<td class=\""+(x.level==="error"?"error":x.level==="warn"?"warn":"success")+"\">"+esc(x.level)+"</td>"+
-      "<td class=\"mono\">"+esc(x.operation||"—")+"</td><td>"+esc(x.status||"—")+"</td><td>"+esc(x.http_status||"—")+"</td>"+
-      "<td>"+esc(x.message)+"</td><td class=\"mono\">"+esc(x.request_id||"—")+"</td><td>"+esc(x.page||"—")+"</td>"+
-      "<td class=\"details\">"+esc(JSON.stringify(x.details||{}))+"</td></tr>";
+    const clientName=getClientName(x),levelClass=x.level==="error"?"error":x.level==="warn"?"warn":"info";
+    const who=clientName==="—"?"User / system event":clientName;
+    const explanation=explainEvent(x.operation,x.message);
+    return '<tr><td class="mono">'+esc(new Date(x.created_at).toLocaleString())+'</td><td><span class="event-title">'+esc(who)+'</span><span class="event-sub">'+esc(x.source||"Portal")+'</span></td><td><span class="level-chip '+levelClass+'">'+esc((x.level||"info").toUpperCase())+'</span></td><td><span class="event-title">'+esc(explanation)+'</span><span class="event-sub">'+esc(plainImpact(x.operation,x.message))+'</span></td><td><details class="event-details"><summary>View technical evidence</summary><div class="detail-json">'+esc(JSON.stringify({operation:x.operation,status:x.status,http_status:x.http_status,error_code:x.error_code,severity:x.severity,request_id:x.request_id,page:x.page,path:x.path,details:x.details},null,2))+'</div></details></td></tr>';
   }).join("");
 }
 function schedule(){clearInterval(timer);if(live)timer=setInterval(()=>void load(),2000)}
