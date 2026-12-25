@@ -159,17 +159,7 @@ Deno.serve(async req => {
       else result.reasons.push("No active filing subject is configured; staff review is required.");
     }
 
-    if (result.clientId) {
-      const { data: duplicate, error } = await service.from("documents")
-        .select("id,client_id")
-        .eq("client_id", result.clientId)
-        .eq("sha256", sha256)
-        .is("deleted_at", null)
-        .limit(1)
-        .maybeSingle();
-      if (error) throw error;
-      if (duplicate) return json({ state: "duplicate", existingDocumentId: duplicate.id, message: "An identical file is already stored for this client; no upload URL was issued." }, 409);
-    }
+    // Duplicate content is allowed: each upload receives its own document record and storage path.
 
     const objectPath = `staging/${crypto.randomUUID()}`;
     const expiresAt = new Date(Date.now() + 8 * 60 * 1000).toISOString();
