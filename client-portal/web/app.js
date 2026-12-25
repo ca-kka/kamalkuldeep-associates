@@ -11,7 +11,6 @@ function renderLogin(){root.replaceChildren(template("#login-template"));setupPa
 function normalizeAdminView(value){const view=String(value||"").replace(/^#/ ,"").split("?")[0].toLowerCase();return view==="overview"?"dashboard":view}
 async function openAdminView(value){
  const view=normalizeAdminView(value);
- if(view!=="documents")await window.KKADocumentsBrowserStop?.();
  if(view!=="dashboard")await window.KKADashboardLiveStop?.();
  const routes={
   dashboard:()=>renderDashboard(),
