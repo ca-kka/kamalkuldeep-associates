@@ -115,3 +115,19 @@ body{background:radial-gradient(ellipse at 82% 0%,rgba(218,232,221,.48),transpar
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+
+/* Clear per-file removal controls for both upload queues. */
+.portal-main .manual-file{display:flex;align-items:center;gap:12px;min-width:0}
+.portal-main .manual-file>strong{min-width:0;overflow-wrap:anywhere;flex:1}
+.portal-main .manual-file-remove,.portal-main .queue-remove{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;
+  width:30px;height:30px;min-height:30px;padding:0;border:1px solid #e4caca;
+  border-radius:50%;background:#fff;color:#a33b3b;font-size:21px;line-height:1;
+  font-weight:500;cursor:pointer;box-shadow:none
+}
+.portal-main .manual-file-remove:hover,.portal-main .queue-remove:hover{
+  background:#fff4f3;border-color:#d9aaaa;color:#8e2525
+}
+.portal-main .upload-item{align-items:center}
+.portal-main .queue-remove{margin-left:6px}
